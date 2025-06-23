@@ -28,6 +28,27 @@ In der Beispieltabelle widersprechen sich die Postleitzahlen. Es ist unklar, wel
 2. Die Daten werden in die zweite Normalform (2NF) gebracht
 3. Die Daten werden in die dritte Normalform (3NF) gebracht
 
+
+## Forderungen der 2NF nach Codd
+
+*Tabelle musste bereits in 1NF sein
+*Alle Nichtschlüssel-Attribute müssen vollständig abhängig vom Primärschlüssel der Tabelle sein 
+
+### Wir bringen die CD-Sammlung in Schritt 2 nach 2NF
+
+Für jedes Nichtschlüsselattribut wird die Frage gestellt: "Können Sie mir den Wert  nennen, wenn ich nur einen Teil des zusammengesetzten Primärschlüssels gebe?"
+
+Konkret: "Können Sie mir das Geburtsdatum nennen, wenn ich den Künstlername 'Santana' gebe?"
+Antwort: "Ja."-->Also hängt das Geburtsdatum nur vom Künstlernamen ab.
+
+Wenn die Antwort "Ja" ist, dann wird jetzt das Nichtschlüsselattribut in eine neue Tabelle verschoben. Der Künstlername wird wird zum Primärschlüsselattribut der neuen Tabelle. Die Tabellen sehen jetzt so aus:
+
+CD-Sammlung (..**Künstlername**..,**CDTitel** **..Liedname..**, Spieldauer)
+
+Künstler (..**Künstlername**..,Geburtsdatum)
+
+KünstlerCD(..**Künstlername**..,**..CDTitel..**, Label, Landkürzel, Land)
+
 Es gilt: 
 Eine Tabelle ist in 3NF, wenn sie die Forderungen der 3NF erfüllt und bereits in der 2NF ist
 Eine Tabelle ist in 2NF, wenn sie die Forderungen der 2NF erfüllt und bereits in der 1NF ist.
@@ -46,3 +67,5 @@ Eine Tabelle ist in 2NF, wenn sie die Forderungen der 2NF erfüllt und bereits i
 
 Künstlername, Geburtsdatum, CDTitel, Label , LandKürzel, Land, Liedname, Spieldauer
 ```
+
+
