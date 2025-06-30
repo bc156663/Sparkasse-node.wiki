@@ -43,15 +43,43 @@ Antwort: "Ja."-->Also hängt das Geburtsdatum nur vom Künstlernamen ab.
 
 Wenn die Antwort "Ja" ist, dann wird jetzt das Nichtschlüsselattribut in eine neue Tabelle verschoben. Der Künstlername wird wird zum Primärschlüsselattribut der neuen Tabelle. Die Tabellen sehen jetzt so aus:
 
-CD-Sammlung (..**Künstlername**..,**CDTitel** **..Liedname..**, Spieldauer)
+```
+3NF_CD-Sammlung (_**Künstlername**_,**CDTitel** **_Liedname_**, Spieldauer)
 
-Künstler (..**Künstlername**..,Geburtsdatum)
+3NF_Künstler (_**Künstlername**_,Geburtsdatum)
 
-KünstlerCD(..**Künstlername**..,**..CDTitel..**, Label, Landkürzel, Land)
+3NF_KünstlerCD (_**Künstlername**_,**_CDTitel_**, Label, Spieldauer)
+
+3NF_Label (_Label_, Landkürzel)
+```
 
 Es gilt: 
 Eine Tabelle ist in 3NF, wenn sie die Forderungen der 3NF erfüllt und bereits in der 2NF ist
 Eine Tabelle ist in 2NF, wenn sie die Forderungen der 2NF erfüllt und bereits in der 1NF ist.
+
+## Forderungen der 3NF nach Codd
+
+* Tabelle muss bereits 2NF sein.
+* Es darf keine weiteren Abhängigkeiten zwischen Nichtschlüsselkattributen geben.
+
+Für jedes Nichtschlüsselattribut ist die Frage zu stellen: "Können Sie mir den Wert nennen, wenn ich den Wert eines anderen Nichtschlüsselattributs gebe?
+
+Konkret: "Können Sie mir das Land nennen, wenn ich Ihnen "DE" gebe?"
+
+```
+3NF_CD-Sammlung (_Künstlername_,_CDTitel_,_Liedname_)
+
+3NF_Künstler (_Künstlername_, Geburtsdatum)
+
+KünstlerCD (_Künstlername_, _CDTitel_, Label, Landkürzel, Spieldauer)
+
+3NF_Land (_Landkürzel_, Land)
+```
+Die Tabelle CD-Sammlung hat keine NS-Attribute. Also ist die Tabelle automatisch in 3NF, sobald sie in der 2NF ist.
+Die Tabelle Künstler hat nur ein Nichtschlüsselattribut. Also ist die Tabelle automatisch in 3NF, sobald sie in 2NF ist.
+Das Land ist abhängig vom Landkürzel. Konkret: Wenn ich "DE" gebe, dann ist die Antwort eindeutig "Deutschland".
+Das abhängige Attribut wird nun ausgeschnitten und in eine neue Tabelle eingefügt.
+Dasjenige Attribut, von dem das Abhängige abhängt, wird zum Schlüssel in der neuen Tabelle.
 
 ## Forderungen der 1NF nach Codd
 
@@ -67,5 +95,9 @@ Eine Tabelle ist in 2NF, wenn sie die Forderungen der 2NF erfüllt und bereits i
 
 Künstlername, Geburtsdatum, CDTitel, Label , LandKürzel, Land, Liedname, Spieldauer
 ```
+
+
+
+
 
 
